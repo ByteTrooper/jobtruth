@@ -1,0 +1,114 @@
+{
+ "pulled_at": "2026-12-19T09:13:38Z",
+ "source": "hirist MCP (tools: run_sql, hiring_trends)",
+ "disclosure": [
+  {
+   "disclosed": 92483,
+   "total": 95715
+  }
+ ],
+ "experience_bands": [
+  {
+   "band": "0-1",
+   "jobs": 2205
+  },
+  {
+   "band": "2-3",
+   "jobs": 17704
+  },
+  {
+   "band": "4-5",
+   "jobs": 32941
+  },
+  {
+   "band": "6+",
+   "jobs": 42865
+  }
+ ],
+ "stale": [
+  {
+   "older_than_180d": 71041,
+   "older_than_365d": 50671,
+   "total": 95715
+  }
+ ],
+ "senior_title_junior_ask": [
+  {
+   "n": 2185
+  }
+ ],
+ "apps_per_job": [
+  {
+   "avg_apps": 11.6526,
+   "max_apps": 2376
+  }
+ ],
+ "top_skills": [
+  {
+   "skill": "Python",
+   "jobs": 23262
+  },
+  {
+   "skill": "SQL",
+   "jobs": 14165
+  },
+  {
+   "skill": "Java",
+   "jobs": 13262
+  },
+  {
+   "skill": "AWS",
+   "jobs": 11718
+  },
+  {
+   "skill": "Javascript",
+   "jobs": 11365
+  },
+  {
+   "skill": "Microservices Architecture",
+   "jobs": 9415
+  },
+  {
+   "skill": "React.js",
+   "jobs": 8778
+  },
+  {
+   "skill": "Full Stack",
+   "jobs": 8578
+  },
+  {
+   "skill": "RESTful API",
+   "jobs": 8352
+  },
+  {
+   "skill": "Artificial Intelligence",
+   "jobs": 7284
+  }
+ ],
+ "salary_by_experience": [
+  {
+   "band": "0-1",
+   "avg_min_lpa": 10.1,
+   "avg_max_lpa": 17,
+   "jobs": 2090
+  },
+  {
+   "band": "2-3",
+   "avg_min_lpa": 12.6,
+   "avg_max_lpa": 20.9,
+   "jobs": 17137
+  },
+  {
+   "band": "4-5",
+   "avg_min_lpa": 16.5,
+   "avg_max_lpa": 26.8,
+   "jobs": 32011
+  },
+  {
+   "band": "6+",
+   "avg_min_lpa": 27,
+   "avg_max_lpa": 39.2,
+   "jobs": 41245
+  }
+ ]
+}

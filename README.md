@@ -54,6 +54,12 @@ python3 -m jobtruth all
 
 `fetch` reads public job board APIs only. `check` makes one HTTP request per posting and stamps each result with the time it was taken.
 
+## The platform page
+
+`docs/hirist.html` renders from `docs/hirist.json`, real hirist MCP output pulled once with `run_sql` and
+`hiring_trends` over 95,715 active jobs. The key was passed in an environment variable and is not in this repo.
+Jobs, skills and salaries are real; company names in that dataset are fictional.
+
 ## What is mocked
 
 - **Nothing in the data.** Every posting in `fixtures/raw/lever.json` came from the employer's own board, and every row carries the posting URL. The liveness readings are real HTTP results recorded at build time.
