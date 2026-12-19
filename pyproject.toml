@@ -7,7 +7,7 @@ name = "jobtruth"
 version = "0.1.0"
 description = "The market behind the posting: pay bands, liveness, and titles that ask for less than they say."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "Harshith C"}]
 keywords = ["hiring", "salary", "transparency", "job-search"]

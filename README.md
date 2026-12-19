@@ -42,7 +42,7 @@ The inference excludes the `other` family on purpose, requires the same currency
 python3 -m jobtruth all
 ```
 
-Reads `fixtures/raw/lever.json` and `fixtures/liveness.json`, writes `docs/data.json` and `docs/index.html`. Python 3.9 or newer, standard library only.
+Reads `fixtures/raw/lever.json` and `fixtures/liveness.json`, writes `docs/data.json` and `docs/index.html`. Python 3.10 or newer, standard library only.
 
 Refresh the data:
 
