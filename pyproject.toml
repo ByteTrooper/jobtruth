@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jobtruth"
+version = "0.1.0"
+description = "The market behind the posting: pay bands, liveness, and titles that ask for less than they say."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Harshith C"}]
+keywords = ["hiring", "salary", "transparency", "job-search"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+jobtruth = "jobtruth.cli:main"
+
+[tool.setuptools]
+packages = ["jobtruth"]
+
+[tool.setuptools.package-data]
+jobtruth = ["template.html"]

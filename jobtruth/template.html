@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jobtruth</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --panel-2:#161b22; --line:#232a33; --text:#e6edf3;
+          --muted:#8b96a5; --green:#3fb950; --amber:#d29922; --red:#f85149; --accent:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:1040px; margin:0 auto; padding:44px 22px 80px; }
+  .eyebrow { font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.16em;
+             text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:34px; line-height:1.14; margin:14px 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:18px; margin:40px 0 6px; }
+  h3 { font-size:13px; margin:0 0 8px; color:var(--muted); font-weight:600;
+       letter-spacing:.06em; text-transform:uppercase; }
+  p { margin:0 0 10px; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .sub { color:var(--muted); max-width:740px; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:22px; }
+  .stat { border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:14px; }
+  .stat .n { font:700 26px/1 ui-monospace,Menlo,monospace; }
+  .stat .l { font:11px/1.4 ui-monospace,Menlo,monospace; color:#6f7b8a; margin-top:6px; }
+  .stat .n.ok { color:var(--green); } .stat .n.mid { color:var(--amber); } .stat .n.bad { color:var(--red); }
+  .row { border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:13px 16px; margin-bottom:8px; }
+  .row .top { display:flex; justify-content:space-between; gap:14px; align-items:baseline; flex-wrap:wrap; }
+  .row .t { font-weight:600; font-size:14px; }
+  .row .co { color:var(--muted); font-size:13px; }
+  .row .pill { font:600 10px/1 ui-monospace,Menlo,monospace; letter-spacing:.1em; text-transform:uppercase;
+               padding:4px 7px; border-radius:5px; border:1px solid; white-space:nowrap; }
+  .pill.published { color:var(--green); border-color:#1c4429; background:#10251a; }
+  .pill.inferred { color:var(--accent); border-color:#1b3557; background:#0f1c2e; }
+  .pill.unknown { color:var(--muted); border-color:#2b3441; background:#161b22; }
+  .pill.dead { color:var(--red); border-color:#52201d; background:#2a1210; }
+  .pill.live { color:var(--green); border-color:#1c4429; background:#10251a; }
+  .money { font:700 15px/1 ui-monospace,Menlo,monospace; }
+  .note { font-size:13px; color:var(--muted); margin-top:6px; }
+  .comps { margin-top:8px; font:11px/1.7 ui-monospace,Menlo,monospace; color:#7b8794; }
+  .comps a { color:#6f8fb5; }
+  .bar { height:6px; background:#1d242c; border-radius:3px; overflow:hidden; margin-top:8px; }
+  .bar i { display:block; height:100%; background:var(--accent); }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 16px; }
+  .filters button { border:1px solid var(--line); background:var(--panel); color:var(--muted);
+                    padding:6px 12px; border-radius:999px; font-size:13px; cursor:pointer; }
+  .filters button[aria-pressed="true"] { color:var(--text); border-color:#3d4a5a; background:var(--panel-2); }
+  .method { border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:20px; }
+  code { font:12px/1.5 ui-monospace,Menlo,monospace; background:#1a2028; padding:1px 5px; border-radius:4px; }
+  footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line);
+           font:12px/1.7 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+  @media (max-width:720px){ .stats{grid-template-columns:repeat(2,1fr)} h1{font-size:27px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">jobtruth</div>
+  <h1>What the posting does not tell you.</h1>
+  <p class="sub" id="lede"></p>
+
+  <div class="stats" id="stats"></div>
+
+  <h2>Pay: published, inferred, or silent</h2>
+  <p class="sub">A published band is the employer's own number. An inferred band is the median of comparable postings that publish one, and it says so on the card. Everything else is silence, and silence is the answer for most postings.</p>
+  <div class="filters" id="payFilters"></div>
+  <div id="pay"></div>
+
+  <h2>Titles that ask for less than they say</h2>
+  <p class="sub">A senior title with junior requirements. Both can be true, and the candidate reads the title first and assumes the pay follows it.</p>
+  <div id="mismatch"></div>
+
+  <h2>Listed for years, still answering</h2>
+  <p class="sub" id="staleNote"></p>
+  <div id="stale"></div>
+
+  <h2>Still open, checked at build time</h2>
+  <p class="sub" id="liveNote"></p>
+  <div id="live"></div>
+
+  <h2>Method, and what this cannot do</h2>
+  <div class="method">
+    <p>Every row comes from a public posting fetched through the employer's own job board API, with the posting URL kept so a reader can open it. Nothing is scraped from a logged-in page and nothing is inferred about a person.</p>
+    <p style="margin-top:10px">A band is <b>published</b> when the employer attached one to the posting. It is <b>inferred</b> when at least two postings in the same role family and currency publish one, in which case the card shows the median and lists the comparables with links. It is <b>unknown</b> when the comparable set is too small, because a median of one is not a market.</p>
+    <p style="margin-top:10px">Liveness is an HTTP request to the posting URL, taken once at build time and stamped with the minute it was taken. A posting can close five minutes after this page was built. Run <code>python -m jobtruth check</code> to take a fresh reading.</p>
+    <p style="margin-top:10px">What it cannot do: it knows only the companies in <code>fixtures/raw/lever.json</code>, it does not see offers, and it cannot tell you what a role is worth to you. It can tell you what the market published around it.</p>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+<script id="data" type="application/json">__DATA_JSON__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S = D.summary;
+const inr = n => n == null ? '' : '₹' + (n / 100000).toFixed(1).replace(/\.0$/, '') + 'L';
+const money = (r) => r.band.low == null ? '' : (r.currency === 'INR' ? inr(r.band.low) + ' to ' + inr(r.band.high)
+                 : r.currency + ' ' + Math.round(r.band.low/1000) + 'k to ' + Math.round(r.band.high/1000) + 'k');
+
+document.getElementById('lede').textContent =
+  'Four companies, ' + S.postings + ' live postings, read from their own job boards on ' + (D.fetched_at || '').slice(0,10) +
+  '. Half of them publish what the job pays. The other half do not, and that is the part worth measuring.';
+
+document.getElementById('stats').innerHTML = [
+  ['published band', S.published_band, 'ok', 'the employer put a number on the posting'],
+  ['inferred band', S.inferred_band, 'mid', 'median of comparable postings that publish one'],
+  ['no band at all', S.unknown_band, 'bad', 'too few comparables to say anything honest'],
+  ['title vs ask', S.title_vs_ask, 'mid', 'senior title, junior requirements'],
+  ['open over six months', S.stale, 'bad', 'still listed, oldest ' + Math.round((S.oldest_days||0)/30) + ' months']
+].map(([l, n, cls, note]) =>
+  '<div class="stat"><div class="n ' + cls + '">' + n + '</div><div class="l">' + l + '<br>' + note + '</div></div>').join('');
+
+const kinds = [['published', 'Published ' + S.published_band], ['inferred', 'Inferred ' + S.inferred_band],
+               ['unknown', 'No band ' + S.unknown_band]];
+document.getElementById('payFilters').innerHTML = kinds.map(([k, label], i) =>
+  '<button data-k="' + k + '" aria-pressed="' + (i === 0) + '">' + label + '</button>').join('');
+
+function renderPay(kind) {
+  const rows = D.rows.filter(r => r.band.kind === kind);
+  document.getElementById('pay').innerHTML = rows.slice(0, 40).map(r => {
+    const comps = (r.band.comparables || []).map(c =>
+      '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.company) + ' ' + esc(c.title).slice(0, 34) +
+      '</a> ' + (r.currency === 'INR' ? inr(c.low) + ' to ' + inr(c.high) : c.low + ' to ' + c.high)).join('<br>');
+    return '<div class="row"><div class="top"><div><div class="t">' + esc(r.title) + '</div>' +
+      '<div class="co">' + esc(r.company) + (r.location ? ' / ' + esc(r.location) : '') +
+      (r.years != null ? ' / ' + r.years + '+ years' : '') + '</div></div>' +
+      '<div style="text-align:right"><span class="pill ' + kind + '">' + kind + '</span>' +
+      (money(r) ? '<div class="money" style="margin-top:6px">' + money(r) + '</div>' : '') + '</div></div>' +
+      '<div class="note">' + esc(r.band.note) + '</div>' +
+      (comps ? '<div class="comps">' + comps + '</div>' : '') +
+      '<div class="comps"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">the posting</a></div></div>';
+  }).join('') || '<p class="sub">Nothing in this group.</p>';
+}
+renderPay('published');
+document.getElementById('payFilters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  [...document.querySelectorAll('#payFilters button')].forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  renderPay(b.dataset.k);
+});
+
+const mm = D.rows.filter(r => r.title_vs_ask);
+document.getElementById('mismatch').innerHTML = mm.map(r =>
+  '<div class="row"><div class="top"><div><div class="t">' + esc(r.title) + '</div>' +
+  '<div class="co">' + esc(r.company) + ' / asks for ' + r.title_vs_ask.years + '+ years</div></div>' +
+  '<span class="pill inferred">title vs ask</span></div>' +
+  '<div class="note">' + esc(r.title_vs_ask.note) + '</div>' +
+  '<div class="comps"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">the posting</a></div></div>').join('')
+  || '<p class="sub">No posting in this set contradicts its own title.</p>';
+
+const staleRows = D.rows.filter(r => r.stale).sort((a,b) => (b.age_days||0) - (a.age_days||0));
+document.getElementById('staleNote').textContent = staleRows.length + ' of ' + D.rows.length +
+  ' postings have been listed for more than six months, and the oldest for ' +
+  Math.round((S.oldest_days||0)/30) + ' months. A page that answers is not the same as a role someone is filling.';
+document.getElementById('stale').innerHTML = staleRows.slice(0, 8).map(r =>
+  '<div class="row"><div class="top"><div><div class="t">' + esc(r.title) + '</div>' +
+  '<div class="co">' + esc(r.company) + ' / listed ' + r.age_days + ' days (' + (r.age_days/30).toFixed(0) + ' months)</div></div>' +
+  '<span class="pill dead">long open</span></div>' +
+  '<div class="comps"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">the posting</a></div></div>').join('')
+  || '<p class="sub">Nothing in this set has been open longer than six months.</p>';
+
+const checked = D.rows.filter(r => r.liveness.checked_at);
+document.getElementById('liveNote').textContent =
+  checked.length + ' postings checked at ' + (S.checked_at || '').replace('T', ' ').replace('Z', ' UTC') +
+  '. ' + D.rows.filter(r => r.liveness.status === 'live').length + ' answered, ' +
+  D.rows.filter(r => r.liveness.status === 'dead').length + ' were gone.';
+document.getElementById('live').innerHTML = D.rows.filter(r => r.liveness.status === 'dead').map(r =>
+  '<div class="row"><div class="top"><div class="t">' + esc(r.title) + '</div><span class="pill dead">dead</span></div>' +
+  '<div class="note">' + esc(r.company) + ' / HTTP ' + r.liveness.http + ' at ' + esc(r.liveness.checked_at) + '</div></div>').join('')
+  || '<p class="sub">Every posting in this set still answered when it was checked. A dead row would appear here with its HTTP status.</p>';
+
+document.getElementById('footer').innerHTML =
+  'Sources: ' + S.companies + ' employer job boards, fetched ' + esc((D.fetched_at || '').slice(0, 16).replace('T', ' ')) +
+  ' UTC. Posting URLs are on every card. ' +
+  '<br>Built by <a href="https://github.com/ByteTrooper/jobtruth">jobtruth</a>. A band marked inferred is an inference and says so. No model call, no API key.';
+</script>
+</body>
+</html>
